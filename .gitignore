@@ -1,0 +1,9 @@
+data/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+test-results/
+playwright-report/
+playwright/.cache/
+.env

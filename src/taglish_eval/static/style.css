@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light;
+  --ink: #17263a;
+  --muted: #4c6075;
+  --line: #dae3ec;
+  --accent: #12675d;
+  --surface: #fff;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: var(--ink);
+  background: #f2f6fa;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); text-underline-offset: .2em; }
+.wrap { width: min(1080px, calc(100% - 2rem)); margin-inline: auto; }
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+nav { display: flex; justify-content: space-between; align-items: center; min-height: 66px; gap: 1rem; }
+.brand { display: flex; align-items: center; gap: .65rem; color: var(--ink); text-decoration: none; font-weight: 750; }
+.brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #164d47; color: #fff; font-size: .75rem; }
+main { padding-bottom: 3rem; }
+.page-heading { margin: 2rem 0 1.35rem; }
+.page-heading p { margin: .3rem 0; color: var(--muted); }
+h1 { margin: 0; font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.15; letter-spacing: -.035em; }
+h2 { margin: 0 0 .85rem; font-size: 1.15rem; }
+h3 { margin: .3rem 0 .5rem; font-size: 1rem; }
+.panel, .case { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.2rem; }
+form { display: flex; gap: .85rem; flex-wrap: wrap; align-items: end; }
+label { display: grid; gap: .25rem; font-size: .88rem; font-weight: 650; max-width: 100%; }
+select, input, button { font: inherit; border: 1px solid #a8b7c6; border-radius: 7px; background: #fff; color: var(--ink); padding: .52rem .75rem; max-width: 100%; }
+button { background: var(--accent); border-color: var(--accent); color: white; font-weight: 650; cursor: pointer; }
+button:hover { background: #0c544c; }
+.section-heading, .metric-label, .case-meta { display: flex; justify-content: space-between; gap: .7rem; flex-wrap: wrap; }
+.section-heading { margin-top: 1.5rem; }
+.metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.35rem; }
+.metric { margin-top: .6rem; }
+.metric-label { font-size: .88rem; }
+.metric-label small { color: var(--muted); margin-left: .3rem; }
+.track { background: #e8eef4; height: .45rem; border-radius: 20px; overflow: hidden; margin-top: .25rem; }
+.fill { height: 100%; background: #267f70; border-radius: inherit; }
+.overview { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; background: #e9f4f1; border-color: #cbe3dc; }
+.big-rate { font-size: 2.5rem; line-height: 1.15; font-weight: 760; color: #164d47; }
+dl { margin: 0; }
+dt, .muted { color: var(--muted); }
+dt { font-size: .82rem; }
+dd { margin: 0 0 .25rem; font-weight: 650; overflow-wrap: anywhere; }
+.history { margin-top: 1.35rem; }
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; text-align: left; white-space: nowrap; font-size: .9rem; }
+th, td { padding: .55rem .55rem .55rem 0; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 650; }
+tr:last-child td { border-bottom: 0; }
+.status, .chip, .count { display: inline-block; vertical-align: middle; font-size: .76rem; font-weight: 700; padding: .13rem .55rem; background: #e8eef4; border-radius: 999px; }
+.status.done { color: #14554b; background: #d6eee7; }
+.status.running { color: #244f80; background: #dceaf8; }
+.status.error, .chip.risky { color: #8d2230; background: #fae1e5; }
+.chip.wrong { color: #804317; background: #fbe9d9; }
+.chip.wrong_language { color: #524082; background: #ece5fa; }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.case { margin-bottom: .65rem; overflow-wrap: anywhere; }
+.case-meta, .reason { font-size: .85rem; color: var(--muted); }
+.answer { white-space: pre-wrap; margin: .5rem 0; }
+.reason { margin: .45rem 0 0; }
+.reason strong { margin-right: .35rem; }
+.passing { margin-top: 1.1rem; }
+summary { font-weight: 700; cursor: pointer; }
+details[open] summary { margin-bottom: .85rem; }
+@media (max-width: 640px) { .metrics { grid-template-columns: 1fr; } }

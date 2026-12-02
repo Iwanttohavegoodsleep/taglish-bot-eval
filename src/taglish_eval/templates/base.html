@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% block head %}{% endblock %}
+  <title>{% block title %}Taglish Bot Eval{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+<body>
+  <header class="site-header"><nav class="wrap" aria-label="Main">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark" aria-hidden="true">TE</span> Taglish Bot Eval</a>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+  </nav></header>
+  <main class="wrap">{% block content %}{% endblock %}</main>
+</body>
+</html>

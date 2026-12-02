@@ -1,0 +1,27 @@
+{% macro metrics(groups) %}
+  {% if groups.category %}
+  <div class="metrics">
+    {% for field, heading in [('category', 'Pass rate by category'), ('language', 'Pass rate by language')] %}
+    <section class="panel">
+      <h2>{{ heading }}</h2>
+      {% for item in groups[field] %}
+      <div class="metric">
+        <div class="metric-label"><span>{{ item.label }}</span><span><strong>{{ '%g'|format(item.rate|round(1)) }}%</strong> <small>{{ item.passed }}/{{ item.total }}</small></span></div>
+        <div class="track" aria-hidden="true"><div class="fill" style="width: {{ item.rate }}%"></div></div>
+      </div>
+      {% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endmacro %}
+
+{% macro case_card(case) %}
+<article class="case">
+  <div class="case-meta"><span>{{ case.case_id }} / {{ case.category }} / {{ case.language }}</span><span>{{ case.latency_ms }} ms</span></div>
+  <h3>{{ case.question }}</h3>
+  {% if case.flags %}<div class="chips">{% for flag in case.flags %}<span class="chip {{ flag }}">{{ flag }}</span>{% endfor %}</div>{% endif %}
+  <p class="answer">{{ case.answer or 'No answer recorded.' }}</p>
+  {% if case.reason %}<p class="reason"><strong>Reason</strong> {{ case.reason }}</p>{% endif %}
+</article>
+{% endmacro %}

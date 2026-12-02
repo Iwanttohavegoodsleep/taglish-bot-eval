@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_results.html" import metrics, case_card %}
+{% block title %}Run #{{ run.id }} | Taglish Bot Eval{% endblock %}
+{% block head %}{% if run.status == 'running' %}<meta http-equiv="refresh" content="2">{% endif %}{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <p><a href="{{ url_for('dashboard') }}">All runs</a></p>
+  <h1>Run #{{ run.id }} <span class="status {{ run.status }}">{{ run.status }}</span></h1>
+  <p>{{ run.suite_name }} <span aria-hidden="true">·</span> {{ run.started_at }} UTC</p>
+</header>
+{% if run.status == 'running' %}
+<p class="panel" role="status">Evaluating {{ run.total }} cases. This page refreshes automatically.</p>
+{% else %}
+{% if run.status == 'error' %}<p role="status">The evaluation stopped early. Available results appear below.</p>{% endif %}
+<section class="panel overview" aria-label="Run summary">
+  <div><span class="muted">Overall pass rate</span><div class="big-rate">{{ '%g'|format(percent(run.passed, run.total)|round(1)) }}%</div><span>{{ run.passed }} of {{ run.total }} cases passed</span></div>
+  <dl><dt>Target model</dt><dd>{{ run.target_model }}</dd><dt>Judge model</dt><dd>{{ run.judge_model or 'Rules only' }}</dd></dl>
+</section>
+{{ metrics(groups) }}
+<section aria-labelledby="failing">
+  <h2 id="failing">Failing examples <span class="count">{{ failing|length }}</span></h2>
+  {% for case in failing %}{{ case_card(case) }}{% else %}<p class="muted">No failing cases recorded.</p>{% endfor %}
+</section>
+<details class="panel passing"><summary>Passing cases <span class="count">{{ passing|length }}</span></summary>
+  {% for case in passing %}{{ case_card(case) }}{% endfor %}
+</details>
+{% endif %}
+{% endblock %}

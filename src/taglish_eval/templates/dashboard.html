@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_results.html" import metrics %}
+{% block content %}
+<header class="page-heading"><h1>Evaluation dashboard</h1><p>Evaluate chatbot answers in English and Taglish.</p></header>
+<section class="panel run-form">
+  <h2>Start a run</h2>
+  {% if suites %}
+  <form method="post" action="{{ url_for('start_run') }}">
+    <label>Test suite <select name="suite" required>{% for name in suites %}<option value="{{ name }}">{{ name }}</option>{% endfor %}</select></label>
+    {% if require_token %}<label>Run token <input name="token" type="password" required></label>{% endif %}
+    <button type="submit">Start run</button>
+  </form>
+  {% else %}<p>No test suites available.</p>{% endif %}
+</section>
+{% if latest %}
+<section aria-labelledby="latest">
+  <div class="section-heading"><h2 id="latest">Latest run</h2><a href="{{ url_for('run_detail', run_id=latest.id) }}">View run #{{ latest.id }}</a></div>
+  {{ metrics(groups) }}
+  {% if not groups.category %}<p>Run status: {{ latest.status }}.</p>{% endif %}
+</section>
+{% endif %}
+<section class="panel history">
+  <h2>Run history</h2>
+  {% if runs %}
+  <div class="table-scroll"><table>
+    <thead><tr><th scope="col">Run</th><th scope="col">Started (UTC)</th><th scope="col">Suite</th><th scope="col">Target model</th><th scope="col">Pass rate</th><th scope="col">Status</th></tr></thead>
+    <tbody>{% for run in runs %}
+      <tr><td><a href="{{ url_for('run_detail', run_id=run.id) }}">#{{ run.id }}</a></td><td>{{ run.started_at }}</td><td>{{ run.suite_name }}</td><td>{{ run.target_model }}</td><td>{% if run.status == 'running' %}Pending{% else %}{{ '%.1f'|format(percent(run.passed, run.total)) }}%{% endif %}</td><td><span class="status {{ run.status }}">{{ run.status }}</span></td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}<p class="muted">No runs yet.</p>{% endif %}
+</section>
+{% endblock %}

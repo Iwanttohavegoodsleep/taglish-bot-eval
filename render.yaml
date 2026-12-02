@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: taglish-bot-eval
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    # The free filesystem is ephemeral. Run history resets on redeploy.
+    envVars:
+      - key: JUDGE_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: JUDGE_MODEL
+        value: openai/gpt-oss-120b
+      - key: JUDGE_API_KEY
+        sync: false
+      - key: DEMO_BOT_API_KEY
+        sync: false # Optional. Leave unset to use JUDGE_API_KEY.
+      - key: TARGET_MODEL
+        value: demo-bot
+      - key: DASHBOARD_RUN_TOKEN
+        sync: false
